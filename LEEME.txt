@@ -1,0 +1,25 @@
+MODERACION MINEBOSH (Fabric 1.21.1, solo cliente)
+
+USO
+- Pulsa M en el juego para abrir el panel (se cambia en Controles).
+- Escribe el usuario.
+- "Historial" -> /hist usuario
+- Cada motivo tiene tres botones (#1, #2, #3) con su tiempo:
+    /mute usuario Motivo_#N Tiempo
+- "Copiar último mute" copia al portapapeles (se activa tras enviar un mute):
+    Nick: el nick
+    Razón: el motivo y su #1/#2/#3
+    Tiempo: el tiempo del mute
+
+MOTIVOS Y TIEMPOS: src/main/java/com/minebosh/moderacion/Config.java
+  Tambien: INCLUIR_NIVEL_EN_MOTIVO, ESPACIOS_A_GUION_BAJO, ENVIAR_DIRECTO.
+
+COMPILAR (necesitas JDK 21 y Gradle 8.10+ o el wrapper de la plantilla de Fabric)
+  gradle build
+El .jar queda en build/libs/  (usa el que NO termina en -sources).
+Consejo: si el wrapper (gradlew) no esta, descarga la plantilla en
+https://fabricmc.net/develop , copia tu carpeta src/ dentro y compila.
+
+COMPILAR SIN INSTALAR NADA (GitHub Actions)
+  Sube el contenido de esta carpeta (incluida .github) a un repositorio de GitHub.
+  En la pestana "Actions" se compila solo; descarga el .jar desde "Artifacts".
