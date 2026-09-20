@@ -45,7 +45,7 @@ public class ModeracionScreen extends Screen {
         int anchoUsuario = 200;
         campoUsuario = new TextFieldWidget(this.textRenderer, izq, y, anchoUsuario, ALTO, Text.literal("Usuario"));
         campoUsuario.setMaxLength(32);
-        campoUsuario.setPlaceholder(Text.literal("Nombre del usuario"));
+        campoUsuario.setSuggestion("Nombre del usuario");
         campoUsuario.setText(ultimoUsuario);
         addDrawableChild(campoUsuario);
 
@@ -140,6 +140,7 @@ public class ModeracionScreen extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+        this.renderBackground(context);
         super.render(context, mouseX, mouseY, delta);
         context.drawCenteredTextWithShadow(this.textRenderer, this.title, this.width / 2, tituloY, 0xFFFFFF);
         for (int i = 0; i < Config.MOTIVOS.length; i++) {
